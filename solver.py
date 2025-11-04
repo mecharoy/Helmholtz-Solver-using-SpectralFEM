@@ -119,20 +119,21 @@ def create_circular_domain(radius=1.0, resolution=32):
 
     return mesh
 
-# Example usage
-mesh = create_circular_domain()
-k = Constant(5.0)
-f = Expression("exp(-((x[0]-0.25)*(x[0]-0.25) + (x[1]-0.25)*(x[1]-0.25))/0.05) + " +
-               "exp(-((x[0]-0.75)*(x[0]-0.75) + (x[1]-0.75)*(x[1]-0.75))/0.05)", degree=5)
+if __name__ == "__main__":
+    # Example usage
+    mesh = create_circular_domain()
+    k = Constant(5.0)
+    f = Expression("exp(-((x[0]-0.25)*(x[0]-0.25) + (x[1]-0.25)*(x[1]-0.25))/0.05) + " +
+                   "exp(-((x[0]-0.75)*(x[0]-0.75) + (x[1]-0.75)*(x[1]-0.75))/0.05)", degree=5)
 
-u, final_mesh = adaptive_solve(k, f, mesh)
+    u, final_mesh = adaptive_solve(k, f, mesh)
 
-# Plot solution
-plot(u)
-plt.title("Solution")
-plt.show()
+    # Plot solution
+    plot(u)
+    plt.title("Solution")
+    plt.show()
 
-# Plot mesh
-plot(final_mesh)
-plt.title("Final Mesh")
-plt.show()
+    # Plot mesh
+    plot(final_mesh)
+    plt.title("Final Mesh")
+    plt.show()

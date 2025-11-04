@@ -1,6 +1,7 @@
 import numpy as np
 import scipy.special as sp
 import matplotlib.pyplot as plt
+from mesh_generator import gll_points
 
 def lagrange_basis(x, i, x_nodes):
     n = len(x_nodes)
@@ -11,16 +12,8 @@ def lagrange_basis(x, i, x_nodes):
     return l
 
 def lagrange_basis_derivative(x, i, x_nodes):
-    n = len(x_nodes)
-    dl = np.zeros_like(x)
-    for k in range(n):
-        if k != i:
-            prod = 1.0 / (x_nodes[i] - x_nodes[k])
-            for j in range(n):
-                if j != i and j != k:
-                    prod *= (x - x_nodes[j]) / (x_nodes[i] - x_nodes[j])
-            dl += prod
-    return dl
+    h = 1e-6
+    return (lagrange_basis(x + h, i, x_nodes) - lagrange_basis(x, i, x_nodes)) / h
 
 def shape_functions(xi, eta, order_x, order_y):
     gll_x = gll_points(order_x + 1)
